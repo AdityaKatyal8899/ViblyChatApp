@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Friends | Modern Chat App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Work+Sans:wght@400;500;600&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page chat-page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <div class="sidebar-actions">
+                    <button class="friend-requests-btn" title="Friend Requests">🔔</button>
+                    <button class="add-friend-btn" title="Add Friend">➕</button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="🔍 Search...">
+            </div>
+            <div class="friend-list">
+                <p class="empty-sidebar-msg">✨ No friends yet. Add some!</p>
+            </div>
+        </aside>
+        
+        <!-- Add Friends Section -->
+        <main class="chat-container" id="add-container" data-username="{{ username }}">
+            <div class="add-friends-page">
+                <h1 class="page-title">Add Friends</h1>
+
+                <div class="search-users">
+                    <input type="text" placeholder="Search for users by name or email..." class="search-users-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <div class="search-results-list">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Friend Requests Modal -->
+    <div class="modal hidden" id="friend-requests-modal">
+        <div class="modal-content">
+            <h2>Friend Requests</h2>
+            <div class="requests-list">
+                <p class="no-requests">No pending requests</p>
+            </div>
+            <button class="modal-close">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/js/add.js"></script>
+</body>
+</html>

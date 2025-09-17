@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600&family=Open+Sans:wght@300;400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/style.css">
+
+  <!-- Socket.IO (served by Flask-SocketIO) -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="app" class="app-grid">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="brand">
+          <img src="/static/logo.png" alt="logo" class="brand-logo" onerror="this.style.display='none'"/>
+          <h1 class="h-poppins">ChatApp</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="friendReqBtn" class="icon-btn" title="Friend Requests">
+            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zm6-6v-5a6 6 0 1 0-12 0v5H4v2h16v-2h-2zM8 7a4 4 0 1 1 8 0H8z"/></svg>
+            <span id="reqBadge" class="badge hidden">0</span>
+          </button>
+
+          <button id="profileBtn" class="profile-btn" title="Profile">
+            <img id="sidebarAvatar" src="" alt="avatar" class="avatar-sm" />
+          </button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <input id="friendSearch" class="searchbox" placeholder="Search friends..." />
+      </div>
+
+      <div id="friendsList" class="friends-list">
+        <!-- Friends will be injected here -->
+      </div>
+
+      <div class="sidebar-footer">
+        <form id="addFriendForm" class="add-friend-form">
+          <input id="addFriendInput" class="searchbox small" placeholder="Add friend by email" />
+          <button type="submit" class="btn small">Add</button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+      <div id="chatHeader" class="chat-header">
+        <!-- dynamically populated name / status -->
+        <div id="chatHeaderContent" class="chat-header-content placeholder">
+          ✨ Select a chat to start messaging
+        </div>
+      </div>
+
+      <div id="messagesWrap" class="messages-wrap empty">
+        <!-- placeholder when no chat selected -->
+        <div id="emptyPlaceholder" class="empty-placeholder">
+          <div class="sparkle">✨</div>
+          <div class="empty-text">Select a chat to start messaging</div>
+        </div>
+        <!-- messages container -->
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <div class="composer">
+        <input id="messageInput" class="message-input" placeholder="Type a message..." autocomplete="off" />
+        <button id="sendBtn" class="send-btn" title="Send">
+          <svg viewBox="0 0 24 24" class="send-icon"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Friend Requests Dropdown (hidden by default) -->
+  <div id="friendReqDropdown" class="dropdown hidden" role="dialog" aria-hidden="true">
+    <div class="dropdown-inner">
+      <h3 class="h-poppins">Friend Requests</h3>
+      <div id="requestsContainer" class="requests-container">
+        <!-- dynamic -->
+      </div>
+      <div class="dropdown-footer">
+        <button id="closeReqBtn" class="btn ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>

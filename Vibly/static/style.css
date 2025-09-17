@@ -1,0 +1,551 @@
+/* ------------------ Global ------------------ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #3c096c;
+    color: #fff;
+    font-family: 'Work Sans', sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    border: none;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input {
+    outline: none;
+    border: none;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* ------------------ Layout ------------------ */
+.page.chat-page {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* ------------------ Sidebar ------------------ */
+.sidebar {
+    width: 280px;
+    background: #2a0845;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 12px 12px 0;
+    padding: 15px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.3);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sidebar-header h2 {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.sidebar-actions button {
+    background: #2667ff;
+    color: white;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-actions button:hover {
+    background: #3f8efc;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar-profile img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #00f5d4;
+}
+
+.sidebar-profile .profile-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-profile .profile-name {
+    font-weight: 600;
+}
+
+.sidebar-profile .profile-email {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.logout-btn {
+    background: #ff4d6d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.logout-btn:hover {
+    background: #ff1e46;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #3f8efc;
+    color: white;
+    font-size: 14px;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.friend-list {
+    margin-top: 15px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.friend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.friend:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.friend img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.friend-info h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.friend-info p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* ------------------ Chat Container ------------------ */
+.chat-placeholder {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background: #3f8efc;
+    color: white;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.chat-input input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.chat-input button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #2667ff;
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input button:hover {
+    background: #3f8efc;
+}
+
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* ------------------ Add Friends Page ------------------ */
+.add-friends-page {
+    max-width: 600px;
+    margin: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-users {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.search-users input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px 0 0 8px;
+    background: #3f8efc;
+    color: white;
+}
+
+.search-users input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.search-users button {
+    background: #2667ff;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+}
+
+.search-users button:hover {
+    background: #3f8efc;
+}
+
+.search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 10px;
+    border-radius: 10px;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.search-result:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.search-result img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.search-result .result-info h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.search-result .result-info span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.add-btn {
+    margin-left: auto;
+    background: #2667ff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.add-btn:hover {
+    background: #3f8efc;
+}
+
+.request-pending-btn {
+    margin-left: auto;
+    background: #ffc107;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: default;
+}
+
+/* ------------------ Modal ------------------ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #2a0845;
+    padding: 20px;
+    border-radius: 12px;
+    width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.request-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 10px;
+    border-radius: 10px;
+    gap: 10px;
+}
+
+.request-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.request-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.accept-btn {
+    background: #00f5d4;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #000;
+    font-weight: 600;
+}
+
+.reject-btn {
+    background: #ff4d6d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.modal-close {
+    margin-top: 15px;
+    background: #2667ff;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    display: block;
+    width: 100%;
+    font-weight: 600;
+}
+
+.modal-close:hover {
+    background: #3f8efc;
+}
+
+/* ------------------ Scrollbar ------------------ */
+.friend-list::-webkit-scrollbar,
+.requests-list::-webkit-scrollbar {
+    width: 6px;
+}
+.friend-list::-webkit-scrollbar-thumb,
+.requests-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+}
+
+/* ------------------ Animations ------------------ */
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ------------------ Auth Page ------------------ */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #3c096c;
+}
+
+.login-container {
+    background: #2a0845;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeInUp 0.4s ease;
+}
+
+.auth-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #3f8efc;
+    color: white;
+    font-size: 14px;
+}
+
+.auth-form input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.join-btn {
+    width: 100%;
+    background: #2667ff;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.25s;
+}
+
+.join-btn:hover {
+    background: #3f8efc;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.separator hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.separator span {
+    margin: 0 10px;
+}
+
+.auth-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* ------------------ OAuth Buttons ------------------ */
+.oauth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 14px;
+}
+
+.oauth-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.google-btn {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.github-btn {
+    background: #24292f;
+    color: white;
+}
+
+.oauth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600&family=Open+Sans:wght@300;400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="profile-page">
+    <div class="profile-card">
+      <div class="profile-top">
+        <img id="profileAvatar" class="avatar-lg" src="/static/default-avatar.png" />
+        <div class="profile-info">
+          <h2 id="profileName" class="h-poppins">—</h2>
+          <div class="small" id="profileEmail">—</div>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <form id="profileForm">
+          <label class="label">Display Name</label>
+          <input id="profileNameInput" class="text-input" />
+
+          <label class="label">Email</label>
+          <input id="profileEmailInput" class="text-input" disabled />
+
+          <label class="label">Avatar URL (Google avatar or other)</label>
+          <input id="profileAvatarInput" class="text-input" />
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <button id="logoutBtn" type="button" class="btn ghost">Logout</button>
+            <a href="/chat.html" class="btn ghost">Back to Chat</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/profile.js"></script>
+</body>
+</html>

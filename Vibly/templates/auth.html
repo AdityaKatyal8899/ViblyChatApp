@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Chat | Modern Chat App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page auth-page">
+    <div class="container login-container">
+      <h2 class="auth-title">✨ Enter a unique name to join the chat</h2>
+
+      <form action="/enter_chat" method="POST" class="auth-form">
+        <input type="text" name="username" placeholder="Your unique name" required>
+        <button type="submit" class="btn join-btn">Join Chat</button>
+      </form>
+
+      <div class="separator">
+        <hr><span>OR</span><hr>
+      </div>
+
+      <h3 class="auth-subtitle">Continue with OAuth</h3>
+
+      <button class="btn oauth-btn google-btn" onclick="location.href='/login/google'">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+        Continue with Google
+      </button>
+
+      <button class="btn oauth-btn github-btn" onclick="location.href='/login/github'">
+        <img src="https://www.svgrepo.com/show/475654/github-color.svg" alt="GitHub">
+        Continue with GitHub
+      </button>
+    </div>
+  </div>
+</body>
+</html>
